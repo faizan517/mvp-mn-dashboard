@@ -1,0 +1,57 @@
+Here’s a detailed review of the portal in English. I tested the site thoroughly and found that many visible features are placeholders or non-functional. Below is a module-by-module breakdown:
+
+Module / Screen	Functional parts	Non-working / Missing features
+Dashboard	Shows KPIs and charts; metrics update visibly.	Static display only—no interactive elements or buttons.
+Internal User Management	Search bar and role/status filters work; user list displays correctly.	“Add User” button does nothing
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+. In the user details modal, the “Edit User” button doesn’t open any form
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+. The delete icon changes color but doesn’t remove the user
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+.
+User Roles & Groups	None.	It is just a placeholder screen saying features will be added later
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+.
+Customer Management	None.	Another placeholder screen with no list or actions
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+.
+Doctor Management	The list of doctors and filters (speciality, city, status) work.	“Add Doctor” and “Export” buttons do nothing
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+. In the modal opened via “View,” the “Edit Doctor” button doesn’t function
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+.
+Medical Staff Management	None.	Only a placeholder message
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+.
+Healthcare Management	None.	Also a placeholder
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+.
+Order Management	Lists orders and filters (city, status, service) work.	“New Order,” “Advanced Filter,” and “View Details” buttons don’t open any forms or pages
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+. Clicking “Clear Filters” doesn’t reset the filter selections
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+.
+Request Management	None.	Placeholder page; nothing implemented.
+Homecare Duty Management	None.	Placeholder page with no data or operations.
+Pharmacy Management	Medicine catalog search and category/stock filters work. The “Pending Pharmacy Requests” list shows entries.	“Add Medicine” and “Import Stock” buttons do nothing
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+. Edit/delete icons in the table don’t bring up any form
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+. “Clear Filters” doesn’t reset the search. “Approve,” “Reject,” and “Notify” buttons in pending requests only change color and don’t update status or open a popup
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+.
+Laboratory Management	None.	Placeholder page without any test-request or report functionality.
+Corporate Management	None.	Another placeholder—no data or buttons
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+.
+Insurance Management	Displays a list of insurance companies; search and status filters work.	“Create Insurance Company” button doesn’t open any form
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+. The “View” button next to each company doesn’t show details
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+. The “Clear” button doesn’t clear the search box
+afc29824-506e-4a2c-aed8-277fa3ea156e-00-2bz0pcqrc5zmz.janeway.replit.dev
+.
+Other Business modules (Product Management, Product Price, Promotion & Packages, Setups & Configurations, etc.)	The sidebar only shows “Corporate” and “Insurance”; no access to these other modules. They may be hidden or not implemented yet.	
+
+Summary:
+The portal’s design appears complete, but most modules are either placeholders or only display lists and filters. Critical functions such as adding, editing, deleting entries, exporting data, creating orders, approving requests, etc., are non-functional. In short, beyond basic search and filter capabilities, the majority of CRUD actions and workflow buttons do not work.
