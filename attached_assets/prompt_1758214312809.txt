@@ -1,0 +1,126 @@
+Generate a modern, responsive SaaS healthcare admin portal UI with dummy data only. It should look like a real integrated management system with sidebar navigation, step-based forms, detail pages, tables, popups, and dashboards.
+
+📂 Modules to Include
+🔑 User & Access
+
+Internal User Management → List of staff/admin users, roles, groups, status (active/inactive).
+
+User Roles & Groups → Role-based permissions with toggle switches, group assignment.
+
+👥 Customer & Healthcare Management
+
+Customer Management → Table of customers (Name, Gender, Age, Contact, Insurance, Linked Company).
+
+Doctor Management → List of doctors (Speciality, Availability, Fees, Rating).
+
+Medical Staff Management → Nurses, attendants, medical staff details with assigned duties.
+
+Healthcare Management → Linked patients, family members, relations (Parent, Sibling, Child).
+
+🛒 Order & Request Flows
+
+Order Management
+
+Order List with filters (date, city, status, payment).
+
+Order Details (services, doctor, patient info, fees, payment status, medical records).
+
+Actions: Reschedule, Cancel, Complete, Download PDF.
+
+Request Management
+
+Request List (type: Homecare, Pharmacy, Lab, Doctor visit).
+
+Request Details (pharmacy prescription, quantity, discount, attachments).
+
+Modify Request popup (add/remove medicines, upload prescription).
+
+Send Request confirmation popup.
+
+🏠 Homecare & Pharmacy
+
+Homecare Duty Management → Assign medical attendants/caregivers, track schedules.
+
+Pharmacy Management → Prescription uploads, medicine catalog (Panadol, Surbex, Sofin, etc.), pricing, discounts, availability.
+
+🔬 Laboratory & Corporate
+
+Laboratory Management → Test booking requests, reports upload, lab partners list.
+
+Corporate Management → Corporate account linkage (e.g. Unilever, 10Pearls), linked employees, offers.
+
+🛡 Insurance & Billing
+
+Insurance Management → Linked insurance providers (Allianz, EFU, Jubilee), policy numbers, coverage details.
+
+Billing / Payments (part of orders) → Payment method (Debit/Credit, Cash, Insurance), status badges (Paid, Pending, Refunded).
+
+📦 Products & Pricing
+
+Product Management → Medicines, services, health packages.
+
+Product Price → Editable rate lists, dynamic pricing by category.
+
+🎁 Promotions & Packages
+
+Promotion List → Eid Offer, Welcome Offer, Azadi Discount etc.
+
+Create Promotion Wizard (4 steps):
+
+Basic Details (type, name, description, status, date, weekdays, country, city).
+
+Profile Based Criteria (gender, family relation, age group, linked customers, corporate, insurance).
+
+Discount Service Criteria (services, doctors, specialities, discount type, percentage/fixed/free, min invoice).
+
+Promo Code (code, number of transactions, submit).
+
+Promotion Details Page → Show full configuration in sections.
+
+📊 Dashboards & Reports
+
+Admin Dashboard → KPIs: Active Doctors, Pending Requests, Orders Today, Revenue.
+
+Analytics View → Graphs (line, bar, pie) for orders, requests, revenue by service.
+
+AI Suggestions Panel (dummy) → e.g. “High order cancellations in Karachi this week.”
+
+🎨 Styling & Components
+
+Sidebar: collapsible menus.
+
+Top bar: 
+
+Status badges: Green = Enabled/Confirmed, Blue = Pending, Red = Canceled, Grey = Inactive.
+
+Tables: Paginated, searchable, filterable.
+
+Forms: Multi-step wizard with progress indicators.
+
+Popups: Confirmation modals (Reschedule, Cancel, Send Request).
+
+Dummy Data:
+
+Names: Ali, Shaalimar, Antrikish, Dr. Rohit, Dr. Rashid.
+
+Services: Video Consultation, Home Visit, Lab Test, Pharmacy.
+
+Corporates: Unilever, 10Pearls.
+
+Insurance: Allianz, EFU.
+
+Products: Panadol, Surbex, Sofin.
+
+🎯 Output Goal
+
+The AI should generate a frontend-only MVP prototype with:
+
+All modules visible in sidebar.
+
+Tables, detail pages, forms, and popups working with dummy flows.
+
+Look-and-feel of a professional SaaS healthcare admin system.
+
+Navigation between modules.
+
+No backend required, just static + mock data.
