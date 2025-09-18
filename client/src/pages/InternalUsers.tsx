@@ -6,7 +6,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Edit, Trash2 } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Plus, Edit, Trash2, Calendar, Mail, User, Building } from "lucide-react";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { queryClient } from "@/lib/queryClient";
 import type { InternalUser } from "@shared/schema";
@@ -15,6 +16,8 @@ export default function InternalUsers() {
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [selectedUser, setSelectedUser] = useState<InternalUser | null>(null);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
   const { data: users = [], isLoading } = useQuery<InternalUser[]>({
     queryKey: ['/api/internal-users'],
@@ -49,6 +52,16 @@ export default function InternalUsers() {
     const colors = ['bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-orange-500', 'bg-pink-500'];
     const index = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) % colors.length;
     return colors[index];
+  };
+
+  const handleViewUser = (user: InternalUser) => {
+    setSelectedUser(user);
+    setIsDetailsOpen(true);
+  };
+
+  const handleCloseDetails = () => {
+    setIsDetailsOpen(false);
+    setSelectedUser(null);
   };
 
   if (isLoading) {
@@ -170,6 +183,7 @@ export default function InternalUsers() {
                         variant="ghost"
                         size="sm"
                         className="text-primary hover:text-primary/80"
+                        onClick={() => handleViewUser(user)}
                         data-testid={`button-edit-${user.id}`}
                       >
                         <Edit className="h-4 w-4" />
@@ -210,6 +224,92 @@ export default function InternalUsers() {
           </div>
         </div>
       </Card>
+
+      {/* User Details Dialog */}
+      <Dialog open={isDetailsOpen} onOpenChange={handleCloseDetails}>
+        <DialogContent className="max-w-md" data-testid="dialog-user-details">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3">
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white text-lg font-semibold ${selectedUser ? getAvatarColor(selectedUser.name) : 'bg-gray-400'}`}>
+                {selectedUser ? getInitials(selectedUser.name) : 'U'}
+              </div>
+              {selectedUser?.name || 'User Details'}
+            </DialogTitle>
+            <DialogDescription>
+              View and manage user information and permissions
+            </DialogDescription>
+          </DialogHeader>
+
+          {selectedUser && (
+            <div className="space-y-6">
+              {/* Basic Information */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <User className="h-4 w-4 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Full Name</p>
+                    <p className="font-medium" data-testid="text-user-detail-name">{selectedUser.name}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Mail className="h-4 w-4 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Email Address</p>
+                    <p className="font-medium" data-testid="text-user-detail-email">{selectedUser.email}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Building className="h-4 w-4 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Department</p>
+                    <p className="font-medium" data-testid="text-user-detail-department">{selectedUser.department || 'Not assigned'}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Calendar className="h-4 w-4 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Created Date</p>
+                    <p className="font-medium" data-testid="text-user-detail-created">
+                      {selectedUser.createdAt ? new Date(selectedUser.createdAt).toLocaleDateString() : 'Unknown'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Role and Status */}
+              <div className="flex items-center justify-between pt-4 border-t">
+                <div>
+                  <p className="text-sm text-muted-foreground">Role</p>
+                  <Badge variant="outline" className="mt-1" data-testid="badge-user-detail-role">
+                    {selectedUser.role}
+                  </Badge>
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Status</p>
+                  <div className="mt-1">
+                    <StatusBadge status={selectedUser.status} data-testid="badge-user-detail-status">
+                      {selectedUser.status}
+                    </StatusBadge>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-2 pt-4 border-t">
+                <Button variant="outline" onClick={handleCloseDetails} className="flex-1" data-testid="button-close-details">
+                  Close
+                </Button>
+                <Button className="flex-1" data-testid="button-edit-details">
+                  Edit User
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
