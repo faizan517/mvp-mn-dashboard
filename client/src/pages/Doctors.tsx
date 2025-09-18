@@ -5,7 +5,9 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Plus, Download } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
+import { Plus, Download, User, Phone, Mail, MapPin, FileText, DollarSign, Calendar } from "lucide-react";
 import StatusBadge from "@/components/ui/StatusBadge";
 import type { Doctor } from "@shared/schema";
 
@@ -14,6 +16,8 @@ export default function Doctors() {
   const [specialtyFilter, setSpecialtyFilter] = useState("all");
   const [cityFilter, setCityFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
   const { data: doctors = [], isLoading } = useQuery<Doctor[]>({
     queryKey: ['/api/doctors'],
@@ -45,6 +49,16 @@ export default function Doctors() {
   const formatSpecialties = (specialties: string[] | null) => {
     if (!specialties || specialties.length === 0) return 'N/A';
     return specialties.join(', ');
+  };
+
+  const handleViewDoctor = (doctor: Doctor) => {
+    setSelectedDoctor(doctor);
+    setIsDetailsOpen(true);
+  };
+
+  const handleCloseDetails = () => {
+    setIsDetailsOpen(false);
+    setSelectedDoctor(null);
   };
 
   if (isLoading) {
@@ -106,10 +120,11 @@ export default function Doctors() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Specialties</SelectItem>
-                <SelectItem value="cardiology">Cardiology</SelectItem>
-                <SelectItem value="neurology">Neurology</SelectItem>
-                <SelectItem value="orthopedic">Orthopedic</SelectItem>
                 <SelectItem value="general physician">General Physician</SelectItem>
+                <SelectItem value="heart specialist">Heart Specialist</SelectItem>
+                <SelectItem value="orthopedic">Orthopedic</SelectItem>
+                <SelectItem value="surgeon">Surgeon</SelectItem>
+                <SelectItem value="paeds">Paeds</SelectItem>
               </SelectContent>
             </Select>
             <Select value={cityFilter} onValueChange={setCityFilter}>
@@ -187,6 +202,7 @@ export default function Doctors() {
                     <Button
                       className="bg-primary hover:bg-primary/90"
                       size="sm"
+                      onClick={() => handleViewDoctor(doctor)}
                       data-testid={`button-view-${doctor.id}`}
                     >
                       View
@@ -216,6 +232,138 @@ export default function Doctors() {
           </div>
         </div>
       </Card>
+
+      {/* Doctor Details Dialog */}
+      <Dialog open={isDetailsOpen} onOpenChange={handleCloseDetails}>
+        <DialogContent className="max-w-2xl" data-testid="dialog-doctor-details">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3">
+              <div className={`w-12 h-12 rounded-full flex items-center justify-center text-white text-lg font-semibold ${selectedDoctor ? getAvatarColor(selectedDoctor.name) : 'bg-gray-400'}`}>
+                {selectedDoctor ? getInitials(selectedDoctor.name) : 'D'}
+              </div>
+              {selectedDoctor?.name || 'Doctor Details'}
+            </DialogTitle>
+            <DialogDescription>
+              View doctor profile, specialties, and contact information
+            </DialogDescription>
+          </DialogHeader>
+
+          {selectedDoctor && (
+            <div className="space-y-6">
+              {/* Basic Information */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <User className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Full Name</p>
+                      <p className="font-medium" data-testid="text-doctor-detail-name">{selectedDoctor.name}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Email Address</p>
+                      <p className="font-medium" data-testid="text-doctor-detail-email">
+                        {selectedDoctor.email || 'Not provided'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <Phone className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Phone Number</p>
+                      <p className="font-medium" data-testid="text-doctor-detail-phone">
+                        {selectedDoctor.phone || 'Not provided'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <MapPin className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">City</p>
+                      <p className="font-medium" data-testid="text-doctor-detail-city">{selectedDoctor.city}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <FileText className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">License Number</p>
+                      <p className="font-medium" data-testid="text-doctor-detail-license">{selectedDoctor.licenseNumber}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <DollarSign className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Consultation Fee</p>
+                      <p className="font-medium" data-testid="text-doctor-detail-fee">
+                        {selectedDoctor.fee ? `Rs. ${selectedDoctor.fee}` : 'Not specified'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <Calendar className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Availability</p>
+                      <p className="font-medium" data-testid="text-doctor-detail-availability">
+                        {selectedDoctor.availability || 'Contact for schedule'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Specialties */}
+              <div className="space-y-3">
+                <div>
+                  <p className="text-sm text-muted-foreground mb-2">Medical Specialties</p>
+                  <div className="flex flex-wrap gap-2" data-testid="specialties-list">
+                    {selectedDoctor.specialties && selectedDoctor.specialties.length > 0 ? (
+                      selectedDoctor.specialties.map((specialty, index) => (
+                        <Badge key={index} variant="secondary" className="bg-primary/10 text-primary">
+                          {specialty}
+                        </Badge>
+                      ))
+                    ) : (
+                      <Badge variant="outline">No specialties listed</Badge>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Status */}
+              <div className="flex items-center justify-between pt-4 border-t">
+                <div>
+                  <p className="text-sm text-muted-foreground">Current Status</p>
+                  <div className="mt-1">
+                    <StatusBadge status={selectedDoctor.status} data-testid="badge-doctor-detail-status">
+                      {selectedDoctor.status === 'enabled' ? 'Available' : 'Unavailable'}
+                    </StatusBadge>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-2 pt-4 border-t">
+                <Button variant="outline" onClick={handleCloseDetails} className="flex-1" data-testid="button-close-details">
+                  Close
+                </Button>
+                <Button className="flex-1" data-testid="button-edit-doctor">
+                  Edit Doctor
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
